@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arena Royale">
+<title>Arena Royale · Hub</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root { --bg:#0b1220; --panel:#121c30; --panel2:#17243d; --line:#22324f; --text:#e8eef9; --muted:#8ea2c0;
+  --green:#35d39a; --amber:#f5b84b; --red:#f26d6d; --blue:#5aa9ff; --purple:#b18cff; --radius:16px; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; padding:0; background:var(--bg); color:var(--text);
+  font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+body { background:radial-gradient(900px 520px at 85% -8%, #1c3054 0%, var(--bg) 58%) fixed; min-height:100vh; }
+.wrap { max-width:680px; margin:0 auto; padding:0 14px calc(92px + env(safe-area-inset-bottom)); }
+header { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:16px 14px 12px; margin:0 -14px 4px; background:rgba(11,18,32,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(34,50,79,.7); }
+.brand { display:flex; align-items:center; gap:11px; min-width:0; }
+.logo { width:40px; height:40px; border-radius:12px; flex:none; display:grid; place-items:center;
+  background:linear-gradient(135deg,#12805f,#1b6fd6); box-shadow:0 6px 18px rgba(18,128,95,.35); font-size:20px; }
+.brand h1 { margin:0; font-size:17px; letter-spacing:.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.brand small { display:block; color:var(--muted); font-size:11.5px; margin-top:2px; }
+.icon-btn { width:40px; height:40px; padding:0; display:grid; place-items:center; border-radius:12px; flex:none; }
+button { font:inherit; color:var(--text); background:#1b2b48; border:1px solid #2d436b; border-radius:12px;
+  padding:11px 14px; font-size:14px; font-weight:600; cursor:pointer; transition:transform .12s, background .15s; }
+button:active { transform:scale(.97); }
+button.primary { background:linear-gradient(135deg,#12805f,#1ca67b); border-color:#2bbf90; }
+button.ghost { background:transparent; border-color:var(--line); color:var(--muted); }
+button.chip { padding:8px 12px; font-size:13px; border-radius:999px; background:#16233b; border-color:#2a3d60; }
+button.chip.on { background:#123528; border-color:#2bbf90; color:#c9ffe9; }
+.card { background:linear-gradient(180deg,var(--panel) 0%,#101a2c 100%); border:1px solid var(--line);
+  border-radius:var(--radius); padding:16px; box-shadow:0 10px 26px rgba(0,0,0,.22); }
+.card h2 { margin:0 0 10px; font-size:11.5px; letter-spacing:1.1px; text-transform:uppercase; color:var(--muted);
+  display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:700; }
+.hero { display:flex; flex-direction:column; gap:10px; }
+.hero .model { font-size:21px; font-weight:700; line-height:1.25; word-break:break-word; }
+.hero .model small { color:var(--muted); font-weight:500; font-size:14px; }
+.hero .reason { color:#b8c8e2; font-size:13px; line-height:1.45; }
+.badge { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; font-size:11px;
+  font-weight:700; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+.badge.ok { color:var(--green); border-color:#1f5d49; background:#0f2b23; }
+.badge.warn { color:var(--amber); border-color:#63491a; background:#2a2110; }
+.badge.bad { color:var(--red); border-color:#6b2626; background:#2c1313; }
+.badge.blue { color:var(--blue); border-color:#1f4672; background:#0f2138; }
+.badge.purple { color:var(--purple); border-color:#4a397a; background:#1d1733; }
+.muted { color:var(--muted); font-size:12.5px; line-height:1.5; }
+.grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; margin-top:12px; }
+@media (max-width:380px) { .grid2 { grid-template-columns:1fr; } }
+.big { font-size:30px; font-weight:800; line-height:1.1; letter-spacing:-.3px; }
+.big small { font-size:12.5px; color:var(--muted); font-weight:500; letter-spacing:0; }
+.kv { display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--muted); margin-top:7px; }
+.kv b { color:var(--text); font-weight:600; text-align:right; }
+.bar { height:8px; border-radius:99px; background:#0a1322; border:1px solid var(--line); overflow:hidden; margin:8px 0 2px; }
+.bar > i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--green),#7ee7c2); }
+.bar.warn > i { background:linear-gradient(90deg,var(--amber),#ffd98a); }
+.bar.bad > i { background:linear-gradient(90deg,var(--red),#ff9d9d); }
+.section { margin-top:12px; }
+.chips { display:flex; flex-wrap:wrap; gap:7px; }
+.chip-static { padding:6px 10px; border-radius:999px; font-size:12px; background:#16233b; border:1px solid #24375a; color:#c5d4ec; }
+.tabs { position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; justify-content:center; gap:6px;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:rgba(9,15,27,.92); backdrop-filter:blur(12px);
+  border-top:1px solid var(--line); }
+.tabs button { flex:1; max-width:210px; display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 6px;
+  font-size:11.5px; font-weight:600; background:transparent; border-color:transparent; color:var(--muted); border-radius:12px; }
+.tabs button.active { color:var(--text); background:#16243c; border-color:#2a3f63; }
+.tabs svg { width:21px; height:21px; }
+.tab { display:none; animation:fade .18s ease; }
+.tab.active { display:block; }
+@keyframes fade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+.cmdbox { display:flex; gap:8px; margin-top:10px; }
+input[type=text] { flex:1; min-width:0; background:#0c1526; color:var(--text); border:1px solid var(--line); border-radius:12px;
+  padding:12px 13px; font-size:16px; outline:none; }
+input[type=text]:focus { border-color:#3c6aa6; }
+.result { margin-top:10px; padding:11px 12px; border-radius:12px; font-size:13px; background:#0f2138; border:1px solid #1f4672;
+  color:#cfe3ff; display:none; line-height:1.45; word-break:break-word; }
+.result.show { display:block; }
+.result.err { background:#2c1313; border-color:#6b2626; color:#ffd1d1; }
+.chart { width:100%; height:180px; display:block; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11.5px; color:var(--muted); margin-top:6px; }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+.events { list-style:none; margin:0; padding:0; }
+.events li { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid #18253d; font-size:12.5px; line-height:1.45; }
+.events li:last-child { border-bottom:0; }
+.events time { color:var(--muted); white-space:nowrap; font-size:11.5px; padding-top:2px; width:74px; flex:none; }
+.kind { display:inline-block; padding:1px 7px; border-radius:99px; font-size:10.5px; background:#1b2b48; color:#bcd0ef; margin-right:4px; }
+.kind.switch { background:#123528; color:var(--green); } .kind.error,.kind.mail-error { background:#3a1717; color:var(--red); }
+.kind.mail { background:#2b2447; color:var(--purple); } .kind.manual,.kind.hub-command { background:#13304d; color:var(--blue); }
+.kind.check { background:#16233b; color:var(--muted); }
+.banner { display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-radius:14px; margin-bottom:12px;
+  background:#2a2110; border:1px solid #63491a; color:#ffe2a8; font-size:12.5px; line-height:1.5; }
+.banner.info { background:#0f2138; border-color:#1f4672; color:#cfe3ff; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.row .grow { flex:1; }
+.footer { margin-top:14px; text-align:center; color:#5f7392; font-size:11px; line-height:1.6; }
+a { color:var(--blue); }
+.hidden { display:none !important; }
+@media (max-width:460px) { .big { font-size:27px; } .big small { display:block; margin-top:2px; } .card { padding:15px 14px; } }
+@media (min-width:720px) { .wrap { max-width:720px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">⚔</div>
+      <div style="min-width:0">
+        <h1 id="title">Arena Royale</h1>
+        <small id="subtitle">Yapay Zekâ Kota Hub'ı</small>
+      </div>
+    </div>
+    <button class="icon-btn" id="refresh" aria-label="Yenile" title="Yenile">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+    </button>
+  </header>
+
+  <div class="banner hidden" id="banner"></div>
+
+  <section class="tab active" id="tab-home" aria-label="Özet">
+    <div class="card hero" id="hero"></div>
+    <div class="grid2">
+      <div class="card" id="card-evren"></div>
+      <div class="card" id="card-codex"></div>
+    </div>
+    <div class="card section" id="card-tokens"></div>
+    <div class="card section" id="card-free"></div>
+    <div class="card section" id="card-policy"></div>
+    <div class="footer" id="footer"></div>
+  </section>
+
+  <section class="tab" id="tab-commands" aria-label="Komut">
+    <div class="card">
+      <h2>Komut Gönder</h2>
+      <p class="muted" style="margin:0">Aynı oturumda model değiştir, tarama başlat ya da yedek tercihini değiştir. Komutlar yalnızca izin verilen kısa ifadelerdir.</p>
+      <div class="cmdbox">
+        <input type="text" id="cmd" placeholder="tara · evren · chatgpt · free" enterkeyhint="send" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="primary" id="send">Gönder</button>
+      </div>
+      <div class="chips" style="margin-top:12px">
+        <button class="chip" data-cmd="tara">Tara</button>
+        <button class="chip" data-cmd="evren">EVREN'e geç</button>
+        <button class="chip" data-cmd="chatgpt">ChatGPT'ye geç</button>
+        <button class="chip" data-cmd="free">Ücretsize geç</button>
+        <button class="chip" data-cmd="bildirim">Bildirim modu</button>
+        <button class="chip" data-cmd="sor">Soru modu</button>
+        <button class="chip" data-cmd="yedek free">Yedek: free</button>
+        <button class="chip" data-cmd="otomatik kapat">Otomatiği kapat</button>
+        <button class="chip" data-cmd="otomatik aç">Otomatiği aç</button>
+      </div>
+      <div class="result" id="cmd-result"></div>
+    </div>
+    <div class="card section">
+      <h2>Komutlar Nasıl Ulaşır?</h2>
+      <div class="muted" id="cmd-help"></div>
+    </div>
+    <div class="card section">
+      <h2>Bağlantılar</h2>
+      <div class="row" id="links"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-history" aria-label="Geçmiş">
+    <div class="card">
+      <h2 id="chart-title">Son 24 Saat</h2>
+      <svg class="chart" id="chart" viewBox="0 0 1000 180" preserveAspectRatio="none" role="img" aria-label="Kota grafiği"></svg>
+      <div class="legend">
+        <span><i style="background:#35d39a"></i>EVREN kredi (CR)</span>
+        <span><i style="background:#5aa9ff"></i>ChatGPT 5 saat (%)</span>
+        <span><i style="background:#f5b84b"></i>ChatGPT haftalık (%)</span>
+      </div>
+      <div class="muted" id="chart-note" style="margin-top:8px"></div>
+    </div>
+    <div class="card section">
+      <h2>Son Olaylar</h2>
+      <ul class="events" id="events"></ul>
+    </div>
+  </section>
+</div>
+
+<nav class="tabs" aria-label="Bölümler">
+  <button data-tab="home" class="active" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/></svg>Özet
+  </button>
+  <button data-tab="commands">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>Komut
+  </button>
+  <button data-tab="history">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Geçmiş
+  </button>
+</nav>
+
+<script id="hub-data" type="application/json">{"generated_at":1797570699,"hub":{"title":"Arena Royale","subtitle":"Yapay Zekâ Kota Hub'ı","public_url":"https://aytemirberkant07.github.io/arena-royale-hub/","panel_url":"","repo":"aytemirberkant07/arena-royale-hub","issue_url":"https://github.com/aytemirberkant07/arena-royale-hub/issues/new"},"session":{"model":{"providerID":"evren","id":"deepseek/deepseek-v4.1-flash"},"outcome":"succeeded","agent":"build","tokens":{"input":5388439,"output":763820,"reasoning":584251,"cache_read":243797975},"estimated_cost_cr":7.469366},"policy":{"auto_switch":true,"fallback":"free","chain":[{"providerID":"evren","id":"deepseek/deepseek-v4.1-flash","label":"EVREN - DeepSeek V4.1 Flash","kind":"paid"},{"providerID":"openai","id":"gpt-5.6-luna","label":"ChatGPT - GPT-5.6 Luna","kind":"paid"}],"free_models":["opencode/deepseek-v4.1-flash-free","opencode/muse-ember-1.1-free","opencode/flint-v1.1-free"],"thresholds":{"evren_cr_min":15.0,"evren_daily_remaining_min":1000000,"codex_5h_remaining_min":10.0,"codex_weekly_remaining_min":10.0}},"evaluation":{"status":"ok","action":"none","target":null,"reasons":["EVREN saglikli: 118.54 CR, gunluk 24,143,060 token."]},"evren":{"remaining_cr":118.5439,"daily_remaining_tokens":24143060,"daily_limit_tokens":25000000,"daily_used_tokens":856940,"window_usage_ratio":0.0378644,"window_cap":2500000,"window_used_tokens":94661,"daily_reset_at":"2026-12-19T00:00:00Z","window_reset_at":"2026-12-18T05:12:00+00:00","level":"ok","model":"deepseek-v4.1-flash","ts":1797570699,"ok":true},"codex":{"primary_remaining_percent":100.0,"primary_used_percent":0.0,"primary_resets_at":1797588700,"secondary_remaining_percent":37,"secondary_used_percent":63.0,"secondary_resets_at":1798047582,"plan_type":"plus","reset_credits":1,"reset_credits_expire":1798267173,"allowed":true,"ts":1797570699,"ok":true},"free_models":["opencode/big-pickle","opencode/deepseek-v4.1-flash-free","opencode/flint-v1.1-free","opencode/hy4-flash-free","opencode/iceman-free","opencode/mimo-v2.6-flash-free","opencode/muse-ember-1.1-free","opencode/nemotron-3.5-lightning-free","opencode/nemotron-3.5-super-vl-free"],"events":[{"ts":1797570552,"kind":"check","detail":"ok: EVREN saglikli: 118.80 CR, gunluk 24,205,062 token."},{"ts":1797570525,"kind":"check","detail":"ok: EVREN saglikli: 118.99 CR, gunluk 24,217,120 token."},{"ts":1797570459,"kind":"hub-command","detail":"#1 tara -> Tarama tamam: durum ok, eylem none."},{"ts":1797570458,"kind":"check","detail":"ok: EVREN saglikli: 119.01 CR, gunluk 24,237,721 token."},{"ts":1797570372,"kind":"check","detail":"ok: EVREN saglikli: 118.82 CR, gunluk 24,234,342 token."},{"ts":1797570193,"kind":"check","detail":"ok: EVREN saglikli: 119.02 CR, gunluk 24,260,443 token."},{"ts":1797570012,"kind":"check","detail":"ok: EVREN saglikli: 119.02 CR, gunluk 24,260,443 token."},{"ts":1797569833,"kind":"check","detail":"ok: EVREN saglikli: 119.02 CR, gunluk 24,260,443 token."},{"ts":1797569657,"kind":"check","detail":"ok: EVREN saglikli: 119.07 CR, gunluk 24,325,979 token."},{"ts":1797569652,"kind":"check","detail":"ok: EVREN saglikli: 118.89 CR, gunluk 24,320,203 token."},{"ts":1797569473,"kind":"check","detail":"ok: EVREN saglikli: 119.12 CR, gunluk 24,385,977 token."},{"ts":1797569292,"kind":"check","detail":"ok: EVREN saglikli: 118.92 CR, gunluk 24,451,472 token."},{"ts":1797569112,"kind":"check","detail":"ok: EVREN saglikli: 118.94 CR, gunluk 24,474,372 token."},{"ts":1797568932,"kind":"check","detail":"ok: EVREN saglikli: 118.98 CR, gunluk 24,560,036 token."},{"ts":1797568752,"kind":"check","detail":"ok: EVREN saglikli: 119.01 CR, gunluk 24,598,290 token."},{"ts":1797568572,"kind":"check","detail":"ok: EVREN saglikli: 119.28 CR, gunluk 24,674,187 token."},{"ts":1797568393,"kind":"check","detail":"ok: EVREN saglikli: 119.08 CR, gunluk 24,694,328 token."},{"ts":1797568212,"kind":"check","detail":"ok: EVREN saglikli: 119.10 CR, gunluk 24,722,781 token."},{"ts":1797568032,"kind":"check","detail":"ok: EVREN saglikli: 119.12 CR, gunluk 24,744,920 token."},{"ts":1797567853,"kind":"check","detail":"ok: EVREN saglikli: 119.37 CR, gunluk 24,811,541 token."}],"history":[{"ts":1797543979,"cr":119.4553,"codex5h":0.0,"codexweek":37,"evren_ratio":0.01031},{"ts":1797544090,"cr":119.4407,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0124044},{"ts":1797544215,"cr":119.419,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0122748},{"ts":1797544315,"cr":119.4068,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0165976},{"ts":1797544409,"cr":119.5638,"codex5h":0.0,"codexweek":37,"evren_ratio":0.026594},{"ts":1797544502,"cr":119.553,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0300768},{"ts":1797544598,"cr":119.3522,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0341276},{"ts":1797544692,"cr":119.3443,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0118088},{"ts":1797544810,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0065868},{"ts":1797544928,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0044268},{"ts":1797545022,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0030652},{"ts":1797545165,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797545259,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797545354,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797545495,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797545590,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797545710,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797545825,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797545919,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797546061,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797546156,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797546297,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797546430,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797546533,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797546627,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797546769,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797546863,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797546970,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797547099,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797547194,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797547330,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797547430,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797547524,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797547665,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797547760,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797547870,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797547995,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797548089,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797548230,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797548325,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797548419,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797548560,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797548654,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797548770,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797548890,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797548984,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797549127,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797549222,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797549317,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797549460,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797549554,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797549670,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797549789,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797549884,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797550025,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797550119,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797550213,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797550355,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797550449,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797550570,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797550684,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797550778,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797550920,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797551014,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797551110,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797551250,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797551344,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797551470,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797551579,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797551673,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797551814,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797551908,"cr":119.5297,"codex5h":0.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797552011,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797552145,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797552239,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797552371,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797552474,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797552569,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797552710,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797552804,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797552910,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797553039,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797553134,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797553270,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797553369,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797553463,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797553604,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797553699,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797553810,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797553934,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797554029,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797554170,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797554264,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797554359,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797554500,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797554594,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797554711,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797554829,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797554924,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797555065,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797555159,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797555254,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797555395,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797555489,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797555611,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797555724,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797555818,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797555959,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797556053,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797556150,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797556289,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797556382,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797556510,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797556617,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797556711,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797556853,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797556950,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797557050,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797557185,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797557279,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797557410,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797557515,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797557609,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797557750,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797557844,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797557950,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797558080,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797558174,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797558311,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797558410,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797558504,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797558645,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797558739,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797558850,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797558974,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797559068,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797559209,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797559303,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797559397,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797559538,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797559632,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797559750,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797559868,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797559962,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797560103,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797560197,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797560291,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797560432,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797560527,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797560650,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797560762,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797560856,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797560997,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797561091,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797561190,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797561327,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797561421,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797561550,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797561657,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797561751,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797561893,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797561987,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797562090,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797562222,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797562364,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797562459,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797562600,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797562694,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797562810,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797562930,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797563024,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797563165,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797563259,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797563353,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797563494,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797563588,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797563710,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797563824,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797563918,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797564059,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797564153,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797564250,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797564389,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797564483,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797564610,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797564718,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797564812,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797564953,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797565047,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797565150,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797565283,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797565424,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797565518,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797565660,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797565754,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797565870,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797565989,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797566083,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797566224,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797566318,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797566413,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797566554,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797566648,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797566770,"cr":119.5297,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797566884,"cr":119.4682,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0421576},{"ts":1797566978,"cr":119.2651,"codex5h":100.0,"codexweek":37,"evren_ratio":0.047444},{"ts":1797567119,"cr":119.257,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0077172},{"ts":1797567213,"cr":119.257,"codex5h":100.0,"codexweek":37,"evren_ratio":0.00531},{"ts":1797567310,"cr":119.257,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797567449,"cr":119.257,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797567543,"cr":119.257,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797567670,"cr":118.9871,"codex5h":100.0,"codexweek":37,"evren_ratio":0.015638},{"ts":1797567779,"cr":119.18,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0185732},{"ts":1797567874,"cr":119.3629,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0256724},{"ts":1797568015,"cr":119.1212,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0303104},{"ts":1797568109,"cr":119.1087,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0345528},{"ts":1797568210,"cr":119.1033,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0206724},{"ts":1797568344,"cr":119.0839,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0183232},{"ts":1797568439,"cr":119.0733,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0221392},{"ts":1797568570,"cr":119.278,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0169104},{"ts":1797568674,"cr":119.2543,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0298372},{"ts":1797568768,"cr":119.2427,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0295},{"ts":1797568909,"cr":118.9907,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0370456},{"ts":1797569004,"cr":119.197,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0349832},{"ts":1797569110,"cr":118.9362,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0496724},{"ts":1797569239,"cr":118.931,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0274348},{"ts":1797569333,"cr":118.9188,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0325116},{"ts":1797569470,"cr":119.1163,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0374644},{"ts":1797569569,"cr":119.0957,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0432552},{"ts":1797569655,"cr":119.0718,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0281676},{"ts":1797569757,"cr":119.0472,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0365412},{"ts":1797569852,"cr":119.0237,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0376584},{"ts":1797569992,"cr":119.0237,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0149532},{"ts":1797570086,"cr":119.0237,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797570190,"cr":119.0237,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0},{"ts":1797570321,"cr":118.8192,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0104404},{"ts":1797570416,"cr":118.8156,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0119744},{"ts":1797570510,"cr":118.8036,"codex5h":100.0,"codexweek":37,"evren_ratio":0.013688},{"ts":1797570557,"cr":118.7964,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0148012},{"ts":1797570699,"cr":118.5439,"codex5h":100.0,"codexweek":37,"evren_ratio":0.0378644}]}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("hub-data").textContent);
+  var fmt = function (n, d) {
+    if (n === null || n === undefined || isNaN(Number(n))) return "—";
+    return Number(n).toLocaleString("tr-TR", {maximumFractionDigits: d === undefined ? 0 : d, minimumFractionDigits: d === undefined ? 0 : d});
+  };
+  var esc = function (s) { return String(s === null || s === undefined ? "" : s).replace(/[&<>"]/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]; }); };
+  var when = function (ts) { return ts ? new Date(ts * 1000).toLocaleString("tr-TR", {day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit"}) : "—"; };
+  var whenFull = function (ts) { return ts ? new Date(ts * 1000).toLocaleString("tr-TR") : "—"; };
+  var crlf = function (s) { return s || ""; };
+
+  function bar(pct, cls) {
+    var p = Math.max(0, Math.min(100, Number(pct) || 0));
+    return '<div class="bar ' + (cls || "") + '"><i style="width:' + p.toFixed(1) + '%"></i></div>';
+  }
+  function statusClass(status) {
+    if (status === "ok") return "ok";
+    if (status === "warn") return "warn";
+    if (status === "low" || status === "exhausted" || status === "limited") return "bad";
+    return "warn";
+  }
+  function statusLabel(status) {
+    return ({ok:"Sağlıklı", warn:"Azalıyor", low:"Eşik altında", exhausted:"Tükendi", limited:"Sınırlandı", unknown:"Bilinmiyor"})[status] || (status || "—");
+  }
+  function actionLabel(action, target) {
+    if (action === "switch" && target) return "Model değiştirilecek → " + target.providerID + "/" + target.id;
+    if (action === "notify") return "Bildirim gönderilecek";
+    if (action === "ask") return "Seçenekli soru gönderilecek";
+    if (action === "error") return "Son geçiş denemesi hatalı";
+    return "Şu an işlem gerekmiyor";
+  }
+
+  function render(data) {
+    DATA = data;
+    var hub = data.hub || {}, s = data.session || {}, ev = data.evren || {}, cx = data.codex || {};
+    var eva = data.evaluation || {}, pol = data.policy || {}, model = s.model || {};
+    document.getElementById("title").textContent = hub.title || "Arena Royale";
+    document.getElementById("subtitle").textContent = hub.subtitle || "";
+    document.title = (hub.title || "Arena Royale") + " · Hub";
+
+    // Banner
+    var banner = document.getElementById("banner");
+    if (!hub.public_url && data.hub && window.location.protocol === "file:") {
+      banner.className = "banner";
+      banner.innerHTML = '<span>ℹ️</span><span>Bu bir yerel önizleme. Telefondan açmak için hub GitHub Pages\'e yayınlanmalı.</span>';
+    } else if (!hub.public_url) {
+      banner.className = "banner";
+      banner.innerHTML = '<span>ℹ️</span><span>Yerel önizleme: GitHub Pages yayını henüz etkin değil. Yayınlandığında bu sayfa telefondan da aynı adreste açılır.</span>';
+    } else {
+      banner.className = "banner hidden";
+    }
+
+    // Hero
+    var outcome = s.outcome === "failed" ? '<span class="badge bad">son tur hatalı</span>' : (s.outcome ? '<span class="badge blue">' + esc(s.outcome) + '</span>' : "");
+    var autoBadge = pol.auto_switch ? '<span class="badge ok">Otomatik geçiş açık</span>' : '<span class="badge warn">Otomatik geçiş kapalı</span>';
+    var fbLabel = {free:"Ücretsiz modele geç", notify:"E-posta ile bildir", ask:"Seçenekli e-posta sor"}[pol.fallback] || pol.fallback;
+    document.getElementById("hero").innerHTML =
+      '<h2><span>Aktif Model</span>' + outcome + '</h2>' +
+      '<div class="model">' + esc(model.providerID || "—") + '<small> / </small>' + esc(model.id || "—") + '</div>' +
+      '<div class="row">' +
+        '<span class="badge ' + statusClass(eva.status) + '">● ' + esc(statusLabel(eva.status)) + '</span>' +
+        '<span class="badge">' + esc(actionLabel(eva.action, eva.target)) + '</span>' +
+      '</div>' +
+      '<div class="reason">' + esc((eva.reasons || [])[0] || "") + '</div>' +
+      '<div class="row" style="margin-top:2px">' + autoBadge + '<span class="badge purple">Yedek: ' + esc(fbLabel) + '</span></div>' +
+      '<div class="muted" style="margin-top:2px">Son güncelleme: ' + esc(whenFull(data.generated_at)) + ' · Sayfa her açıldığında son veriyi çeker.</div>';
+
+    // EVREN
+    var cr = Number(ev.remaining_cr) || 0;
+    var dailyRatio = ev.daily_limit_tokens ? (ev.daily_remaining_tokens / ev.daily_limit_tokens * 100) : 0;
+    var winUsed = (Number(ev.window_usage_ratio) || 0) * 100;
+    var crClass = cr <= 15 ? "bad" : (cr <= 30 ? "warn" : "");
+    document.getElementById("card-evren").innerHTML =
+      '<h2><span>EVREN</span><span class="badge ' + (!ev.ok ? "bad" : (crClass === "bad" ? "bad" : (crClass === "warn" ? "warn" : "ok"))) + '">' + (ev.ok ? esc(ev.level || "ok") : "erişilemedi") + '</span></h2>' +
+      (ev.ok ?
+        '<div class="big">' + fmt(cr, 2) + ' <small>CR kaldı</small></div>' +
+        bar(cr / 140 * 100, crClass) +
+        '<div class="kv"><span>Günlük token</span><b>' + fmt(ev.daily_remaining_tokens) + ' / ' + fmt(ev.daily_limit_tokens) + '</b></div>' +
+        bar(dailyRatio, dailyRatio < 15 ? "bad" : (dailyRatio < 30 ? "warn" : "")) +
+        '<div class="kv"><span>5 dk pencere</span><b>%' + fmt(winUsed, 1) + ' dolu</b></div>' +
+        '<div class="kv"><span>Günlük sıfırlanma</span><b>' + esc((ev.daily_reset_at || "—").replace("T", " ").replace("Z", " UTC")) + '</b></div>'
+        : '<div class="muted">' + esc(ev.error || "Kota verisi yok") + '</div>');
+
+    // ChatGPT
+    var p5 = cx.primary_remaining_percent, wk = cx.secondary_remaining_percent;
+    var c5class = p5 <= 10 ? "bad" : (p5 <= 25 ? "warn" : "");
+    document.getElementById("card-codex").innerHTML =
+      '<h2><span>ChatGPT / Codex</span><span class="badge ' + (!cx.ok ? "bad" : (cx.plan_type ? "purple" : "warn")) + '">' + (cx.ok ? esc(cx.plan_type || "plan") : "erişilemedi") + '</span></h2>' +
+      (cx.ok ?
+        '<div class="big">%' + fmt(p5, 0) + ' <small>5 saatlik kaldı</small></div>' +
+        bar(p5, c5class) +
+        '<div class="kv"><span>5 saatlik sıfırlanma</span><b>' + esc(when(cx.primary_resets_at)) + '</b></div>' +
+        '<div class="kv"><span>Haftalık kalan</span><b>%' + fmt(wk, 0) + '</b></div>' +
+        bar(wk, wk <= 10 ? "bad" : (wk <= 20 ? "warn" : "")) +
+        '<div class="kv"><span>Haftalık sıfırlanma</span><b>' + esc(when(cx.secondary_resets_at)) + '</b></div>' +
+        '<div class="kv"><span>Sıfırlama kredisi</span><b>' + fmt(cx.reset_credits) + '</b></div>'
+        : '<div class="muted">' + esc(cx.error || "Kota verisi yok") + '</div>');
+
+    // Token bütçesi
+    var t = s.tokens || {};
+    var cacheRatio = (t.input + t.cache_read) > 0 ? (t.cache_read / (t.input + t.cache_read) * 100) : 0;
+    document.getElementById("card-tokens").innerHTML =
+      '<h2><span>Token Bütçesi</span><span class="badge blue">Aktif oturum</span></h2>' +
+      '<div class="kv"><span>Girdi (önbellek dışı)</span><b>' + fmt(t.input) + '</b></div>' +
+      '<div class="kv"><span>Çıktı</span><b>' + fmt(t.output) + '</b></div>' +
+      '<div class="kv"><span>Akıl yürütme</span><b>' + fmt(t.reasoning) + '</b></div>' +
+      '<div class="kv"><span>Önbellekten okunan</span><b>' + fmt(t.cache_read) + '</b></div>' +
+      '<div class="kv"><span>Önbellek isabet oranı</span><b>%' + fmt(cacheRatio, 1) + '</b></div>' +
+      '<div class="kv"><span>Tahmini EVREN maliyeti</span><b>' + fmt(s.estimated_cost_cr, 4) + ' CR</b></div>';
+
+    // Ücretsiz modeller
+    var frees = data.free_models || [];
+    document.getElementById("card-free").innerHTML =
+      '<h2><span>Ücretsiz Yedekler</span><span class="badge ok">' + frees.length + ' model</span></h2>' +
+      (frees.length ? '<div class="chips">' + frees.map(function (f) { return '<span class="chip-static">' + esc(f.replace("opencode/", "")) + '</span>'; }).join("") + '</div>' :
+        '<div class="muted">Katalogdan doğrulanmış ücretsiz model bilgisi henüz yok.</div>');
+
+    // Politika özeti
+    var chain = (pol.chain || []).map(function (c) { return esc(c.label || (c.providerID + "/" + c.id)); }).join(" → ");
+    var th = pol.thresholds || {};
+    document.getElementById("card-policy").innerHTML =
+      '<h2><span>Model Zinciri ve Eşikler</span></h2>' +
+      '<div class="muted" style="color:#c5d4ec;margin-bottom:6px">' + (chain || "—") + '</div>' +
+      '<div class="kv"><span>EVREN geçiş eşiği</span><b>' + esc(th.evren_cr_min) + ' CR / ' + fmt(th.evren_daily_remaining_min) + ' token</b></div>' +
+      '<div class="kv"><span>ChatGPT geçiş eşiği</span><b>%' + esc(th.codex_5h_remaining_min) + ' (5 saat) / %' + esc(th.codex_weekly_remaining_min) + ' (haftalık)</b></div>' +
+      '<div class="kv"><span>Ücretli biterse</span><b>' + esc(fbLabel) + '</b></div>';
+
+    document.getElementById("footer").innerHTML =
+      'Arena Royale Hub · ' + (hub.public_url ? 'GitHub Pages' : 'yerel önizleme') +
+      (hub.repo ? ' · <a href="https://github.com/' + esc(hub.repo) + '" target="_blank" rel="noopener">depo</a>' : '') +
+      '<br>Bu sayfa gizli anahtar içermez; yalnızca kota özetini gösterir.';
+
+    // Komut yardımı ve bağlantılar
+    var panel = hub.panel_url || "";
+    var help = document.getElementById("cmd-help");
+    if (panel) {
+      help.innerHTML = 'Komutlar canlı panele (<b>' + esc(panel) + '</b>) doğrudan gönderilir; birkaç saniye içinde uygulanır.';
+    } else if (hub.issue_url) {
+      help.innerHTML = 'Komutlar GitHub deposunda yeni bir <b>[komut]</b> konusu açar. Bu bilgisayardaki zamanlayıcı konuyu 3 dakika içinde işler, sonucu yorum olarak yazar ve kapatır. GitHub hesabınızın telefonda açık olması gerekir.';
+    } else {
+      help.innerHTML = 'Henüz bir komut kanalı bağlı değil. GitHub deposu veya canlı panel adresi yapılandırıldığında komutlar buradan iletilebilir.';
+    }
+    var links = [];
+    if (panel) links.push('<a class="grow" href="' + esc(panel) + '" target="_blank" rel="noopener"><button class="primary" style="width:100%">Canlı Paneli Aç</button></a>');
+    if (hub.public_url) links.push('<a href="' + esc(hub.public_url) + '" target="_blank" rel="noopener"><button class="ghost">Sayfayı Paylaş</button></a>');
+    if (hub.repo) links.push('<a href="https://github.com/' + esc(hub.repo) + '/issues" target="_blank" rel="noopener"><button class="ghost">Komut Konuları</button></a>');
+    document.getElementById("links").innerHTML = links.join("") || '<span class="muted">Henüz bağlantı yok.</span>';
+
+    // Olaylar
+    document.getElementById("events").innerHTML = (data.events || []).map(function (e) {
+      return '<li><time>' + esc(when(e.ts)) + '</time><div><span class="kind ' + esc(e.kind) + '">' + esc(e.kind) + '</span>' + esc(e.detail) + '</div></li>';
+    }).join("") || '<li><span class="muted">Henüz olay kaydı yok.</span></li>';
+
+    drawChart(data.history || []);
+  }
+
+  function drawChart(rows) {
+    var svg = document.getElementById("chart");
+    var W = 1000, H = 180, P = 12;
+    var pts = (rows || []).filter(function (r) { return r && r.ts; });
+    if (pts.length < 2) {
+      svg.innerHTML = '<text x="20" y="100" fill="#8ea2c0" font-size="28">Grafik için en az iki örnek gerekli…</text>';
+      document.getElementById("chart-note").textContent = "Zamanlayıcı birkaç kez çalıştıkça eğri dolacak.";
+      return;
+    }
+    var t0 = pts[0].ts, t1 = pts[pts.length - 1].ts || t0 + 1;
+    var X = function (ts) { return P + (ts - t0) / Math.max(1, t1 - t0) * (W - 2 * P); };
+    var line = function (get, max, min) {
+      return pts.map(function (r, i) {
+        var v = Math.max(0, Math.min(1, ((Number(get(r)) || 0) - min) / (max - min)));
+        return (i ? "L" : "M") + X(r.ts).toFixed(1) + " " + (H - P - v * (H - 2 * P)).toFixed(1);
+      }).join(" ");
+    };
+    var crMax = Math.max(10, Math.max.apply(null, pts.map(function (r) { return Number(r.cr) || 0; })));
+    var html = "";
+    for (var i = 0; i <= 4; i++) {
+      var y = P + i * (H - 2 * P) / 4;
+      html += '<line x1="' + P + '" y1="' + y + '" x2="' + (W - P) + '" y2="' + y + '" stroke="#1b2942" stroke-width="2"/>';
+    }
+    var path = function (d, color) { return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'; };
+    html += path(line(function (r) { return r.cr === null || r.cr === undefined ? crMax : r.cr; }, crMax, 0), "#35d39a");
+    html += path(line(function (r) { return r.codex5h; }, 100, 0), "#5aa9ff");
+    html += path(line(function (r) { return r.codexweek; }, 100, 0), "#f5b84b");
+    svg.innerHTML = html;
+    var spanH = Math.max(0.1, (pts[pts.length - 1].ts - pts[0].ts) / 3600);
+    var titleEl = document.getElementById("chart-title");
+    if (titleEl) {
+      titleEl.textContent = spanH >= 23.5 ? "Son 24 Saat" : ("Son " + spanH.toFixed(1) + " Saat · 24 saate kadar dolar");
+    }
+    document.getElementById("chart-note").textContent = pts.length + " örnek · son " + spanH.toFixed(1) + " saat · EVREN ölçeği 0–" + crMax.toFixed(0) + " CR.";
+  }
+
+  function toastResult(text, isError) {
+    var el = document.getElementById("cmd-result");
+    el.textContent = text;
+    el.className = "result show" + (isError ? " err" : "");
+  }
+
+  function postJSON(url, body, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeoutMs || 25000);
+      fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body || {}), signal: ctrl ? ctrl.signal : undefined})
+        .then(function (r) { return r.text().then(function (t) { var d = {}; try { d = JSON.parse(t); } catch (e) { d = {error: t || ("HTTP " + r.status)}; } if (!r.ok || d.error) reject(new Error(d.error || ("HTTP " + r.status))); else resolve(d); }); })
+        .catch(function (e) { reject(e); })
+        .finally(function () { clearTimeout(timer); });
+    });
+  }
+
+  function sendCommand() {
+    var input = document.getElementById("cmd");
+    var text = (input.value || "").trim();
+    if (!text) return;
+    var hub = (DATA.hub || {});
+    var panel = (hub.panel_url || "").replace(/\/$/, "");
+    if (panel) {
+      toastResult("Gönderiliyor…", false);
+      postJSON(panel + "/api/command", {text: text}, 30000).then(function (r) {
+        toastResult("✓ " + (r.message || "Komut uygulandı."), false);
+        input.value = "";
+        refresh();
+      }).catch(function (e) {
+        toastResult("Canlı panele ulaşılamadı: " + e.message + ". GitHub konusuyla denemek için tekrar dokunun veya depo bağlantısını kullanın.", true);
+      });
+      return;
+    }
+    if (hub.issue_url) {
+      var title = "[komut] " + text;
+      var url = hub.issue_url + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent("Komut: " + text + "\n\nArena Royale hub üzerinden gönderildi. Bu konu kapatıldığında komut işlenmiş olur.");
+      window.open(url, "_blank", "noopener");
+      toastResult("GitHub konusu açıldı. Giriş yapıp konuyu oluşturun; 3 dakika içinde işlenir ve yanıtlanır.", false);
+      return;
+    }
+    toastResult("Komut kanalı yok: canlı panel adresi veya GitHub deposu yapılandırılmadı.", true);
+  }
+
+  function refresh() {
+    var btn = document.getElementById("refresh");
+    btn.disabled = true;
+    var done = function () { btn.disabled = false; };
+    if (window.location.protocol === "file:") { done(); return; }
+    fetch("data.json?t=" + Date.now(), {cache: "no-store"})
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) { if (data && data.hub) render(data); })
+      .catch(function () { /* çevrimdışıysa gömülü anlık görüntü kalır */ })
+      .finally(done);
+  }
+
+  // Sekmeler
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (btn) {
+    btn.addEventListener("click", function () {
+      var name = btn.getAttribute("data-tab");
+      Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
+        b.classList.toggle("active", b === btn);
+        if (b === btn) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (t) { t.classList.toggle("active", t.id === "tab-" + name); });
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cmd]"), function (btn) {
+    btn.addEventListener("click", function () { document.getElementById("cmd").value = btn.getAttribute("data-cmd"); sendCommand(); });
+  });
+  document.getElementById("send").addEventListener("click", sendCommand);
+  document.getElementById("cmd").addEventListener("keydown", function (e) { if (e.key === "Enter") sendCommand(); });
+  document.getElementById("refresh").addEventListener("click", refresh);
+
+  render(DATA);
+  refresh();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
+})();
+</script>
+</body>
+</html>
