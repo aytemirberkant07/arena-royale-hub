@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arena Royale — Adım Sesi Demosu</title>
+<title>Arena Royale — Adım Sesi Demosu (22.12.2026 akşam)</title>
 <style>
  body{background:#111418;color:#e8eaed;font-family:system-ui,Arial,sans-serif;margin:0;padding:18px}
  .wrap{max-width:840px;margin:0 auto}
@@ -12,24 +12,44 @@
  audio{width:100%;margin-top:10px}
  p,li{font-size:14px;line-height:1.55;color:#c8ccd2}
  .tag{display:inline-block;background:#2b3945;border-radius:6px;padding:2px 9px;margin-right:6px;font-size:12px}
+ .note{background:#1b222a;border-left:3px solid #4a90d9;padding:10px 12px;border-radius:6px}
 </style>
 </head>
 <body><div class="wrap">
-<h1>🎧 Arena Royale — Adım Sesi Demosu (22.12.2026)</h1>
-<p>Bu videodaki kareler oyunun kendi kamerasiyla gercek oyun icinden alindi;
-ses, oyunun yuruyus sirasinda gercekten caldigi <b>SW_StepSoil / SW_StepWood / SW_StepWater</b>
-varliklarinin tam olay zamanlarina yerlestirilmesiyle olusturuldu.</p>
+<h1>🎮 Arena Royale — Adım Sesi Demosu, 2. tur (22.12.2026)</h1>
+<p>İlk videoya geri bildirimin üzerine yenilendi: <b>“ahşap fena değil ama diğer sesler çok
+kötü, daha gerçekçi seslerle değiştir; ayrıca kuru olanda taşın içinden geçiyor gibi
+görünüyor, bunu acilen çöz.”</b> Bu sayfadaki video ve ses <b>yeni</b> örneklerle üretildi.</p>
 <video controls preload="metadata" src="StepsVideoDemo.mp4"></video>
-<h2>Yalnizca ses (A/V altyazusuz dinlemek icin)</h2>
+<h2>Yalnızca ses (A/V altyazısuz dinlemek için)</h2>
 <audio controls preload="metadata" src="StepsVideoMix.wav"></audio>
 <h2>Videoda ne var?</h2>
 <ul>
-<li><span class="tag">0-12 sn</span><b>Kuru toprak</b> — toprak adim sesi (39 olay)</li>
-<li><span class="tag">12-25 sn</span><b>Ahsap kopru</b> — tahta adim sesi (32 olay)</li>
-<li><span class="tag">25-39 sn</span><b>Sig su</b> (4-15 cm derinlik) — su adim sesi (16 olay)</li>
+<li><span class="tag">0–13 sn</span><b>Kuru toprak</b> — yeni toprak adımı (31 olay). Kurgu
+noktası artık kaya/gövde görsellerinden temiz bir bölgede: yürüyüş hattının ±220 cm
+çevresinde tek kaya görseli yok.</li>
+<li><span class="tag">13–25 sn</span><b>Ahşap köprü</b> — değişmeyen ahşap adımı (30 olay).
+SW_StepWood.wav dosyası bit düzeyinde aynı (SHA256 özeti korundu).</li>
+<li><span class="tag">25–38 sn</span><b>Sığ su</b> (4–15 cm derinlik) — yeni su adımı
+(21 olay). Yürüyüş yönü kanalın yönüne çevrildiği için adımlar gerçekten suda atılıyor.</li>
 </ul>
-<p><b>Dürüst not:</b> Sesler oyunun çalıştırdığı aynı varlıklar ve aynı olay zamanları; ancak
-oyunun mesafe zayıflaması/panlama/reverb etkileri mikse uygulanmadı (saf oyun sesi kazancı 0,48 ile).
-Yüzey geçişleri, packsteps ölçüm fikstürüyle aynı kısa ışınlanmalardır; yürüyüşlerin kendisi
-gerçek oyun fiziğiyle atıldı.</p>
+<h2>Sesler neden değişti?</h2>
+<ul>
+<li><b>Toprak:</b> tek “tak” yerine yumuşak topuk inisi + kuru toprak sürtmesi + dağınık
+kuru yaprak taneleri. Tepe 0,86 → 0,75’e indirildi; tek vuruşluk metalik tın temizlendi.</li>
+<li><b>Su:</b> tek “şlap” yerine alçalan sıçrama bandı + ayrı damlalar + hava kabarcığı
+cıvıltısı; ilk örneğe sıçrayan click yerine 8 ms rampa.</li>
+<li><b>Ahşap:</b> dokunulmadı — şikâyet gelmeyen ses korundu.</li>
+</ul>
+<h2>Taş içinden geçme düzeltmesi</h2>
+<p class="note">Kaya görselleri içe aktarımda çarpışma taşımıyordu; karakter kayaya
+basıp üzerinden/inadan geçebiliyordu. Şimdi tüm kayalara gövde vekili deseniyle gizli
+<i>BlockAll</i> silindir vekil eklendi ve denetimde <b>154 kaya vekilinin 154’ü</b> oyuncu
+ışınını kesiyor (<code>ArenaRoyale.Map.BeechPaths</code>, tam PIE seti 8/8 Success).
+Video kurgu noktaları da artık yürüyüş hattıyla birlikte taranıp seçiliyor; ön/sonra
+kareleri e-postadaki <code>StepsDryFix.png</code> ekinde.</p>
+<p><b>Dürüst not:</b> Sesler oyunun yürüyüşte çaldığı aynı <code>SW_Step*</code> varlıkları
+ve aynı olay zamanlarıyla üretildi; ancak mesafe zayflaması / panlama / reverb mikse
+uygulanmadı (saf oyun sesi kazancı 0,36). Adımların kendisi gerçek oyun fiziğiyle atıldı;
+mix mikrofon kaydı değildir.</p>
 </div></body></html>
