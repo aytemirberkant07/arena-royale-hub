@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arena Royale — Adım Sesi Demosu (22.12.2026 akşam)</title>
+<title>Arena Royale - Adım Sesi Demosu (23.12.2026 gerçek örnekler)</title>
 <style>
  body{background:#111418;color:#e8eaed;font-family:system-ui,Arial,sans-serif;margin:0;padding:18px}
  .wrap{max-width:840px;margin:0 auto}
@@ -16,41 +16,29 @@
 </style>
 </head>
 <body><div class="wrap">
-<h1>🎮 Arena Royale — Adım Sesi Demosu, 2. tur (22.12.2026)</h1>
-<p>İlk videoya geri bildirimin üzerine yenilendi: <b>“ahşap fena değil ama diğer sesler çok
-kötü, daha gerçekçi seslerle değiştir; ayrıca kuru olanda taşın içinden geçiyor gibi
-görünüyor, bunu acilen çöz.”</b> Bu sayfadaki video ve ses <b>yeni</b> örneklerle üretildi.</p>
+<h1>🎧 Arena Royale - Adım Sesi Demosu, 3. tur (23.12.2026)</h1>
+<p>İsteğiniz üzerine sesler artık <b>video ve MP3</b> olarak burada. Bu demoda toprak ve su
+adımları <b>gerçek indirilen örneklerdir</b> (Mixkit ücretsiz efekt lisansı): toprak =
+"Walking through dry forest leaves", su = "Water splash". Ahşap köprü sesi beğendiğiniz
+için <b>hiç dokunulmadı</b>.</p>
+<span class="tag">40 sn video</span><span class="tag">MP3 323 KiB</span><span class="tag">gerçek oyun olayları</span>
+<h2>Video (yüzey yazıları ekranın içinde)</h2>
 <video controls preload="metadata" src="StepsVideoDemo.mp4"></video>
-<h2>Yalnızca ses (A/V altyazısuz dinlemek için)</h2>
+<h2>Yalnız ses — MP3 (telefon için en hafifi)</h2>
+<audio controls preload="metadata" src="StepsWalk1223.mp3"></audio>
+<h2>Yalnız ses — WAV (kırpma yapmadan ham hali)</h2>
 <audio controls preload="metadata" src="StepsVideoMix.wav"></audio>
 <h2>Videoda ne var?</h2>
-<ul>
-<li><span class="tag">0–13 sn</span><b>Kuru toprak</b> — yeni toprak adımı (31 olay). Kurgu
-noktası artık kaya/gövde görsellerinden temiz bir bölgede: yürüyüş hatlarının
-(her iki eksen ±220 cm) hiçbirinde kaya/gövde görseli yok, en dar pay oyuncu kapsülü
-kadar (42 cm).</li>
-<li><span class="tag">13–25 sn</span><b>Ahşap köprü</b> — değişmeyen ahşap adımı (30 olay).
-SW_StepWood.wav dosyası bit düzeyinde aynı (SHA256 özeti korundu).</li>
-<li><span class="tag">25–38 sn</span><b>Sığ su</b> (4–15 cm derinlik) — yeni su adımı
-(21 olay). Yürüyüş yönü kanalın yönüne çevrildiği için adımlar gerçekten suda atılıyor.</li>
-</ul>
-<h2>Sesler neden değişti?</h2>
-<ul>
-<li><b>Toprak:</b> tek “tak” yerine yumuşak topuk inisi + kuru toprak sürtmesi + dağınık
-kuru yaprak taneleri. Tepe 0,86 → 0,75’e indirildi; tek vuruşluk metalik tın temizlendi.</li>
-<li><b>Su:</b> tek “şlap” yerine alçalan sıçrama bandı + ayrı damlalar + hava kabarcığı
-cıvıltısı; ilk örneğe sıçrayan click yerine 8 ms rampa.</li>
-<li><b>Ahşap:</b> dokunulmadı — şikâyet gelmeyen ses korundu.</li>
-</ul>
-<h2>Taş içinden geçme düzeltmesi</h2>
-<p class="note">Kaya görselleri içe aktarımda çarpışma taşımıyordu; karakter kayaya
-basıp içinden geçebiliyordu. Şimdi tüm kayalara gövde vekili deseniyle gizli
-<i>BlockAll</i> silindir vekil eklendi ve denetimde <b>154 kaya vekilinin 154’ü</b> oyuncu
-ışınını kesiyor (<code>ArenaRoyale.Map.BeechPaths</code>, tam PIE seti 8/8 Success).
-Video kurgu noktaları da artık yürüyüş hattıyla birlikte taranıp seçiliyor; ön/sonra
-kareleri e-postadaki <code>StepsDryFix.png</code> ekinde.</p>
-<p><b>Dürüst not:</b> Sesler oyunun yürüyüşte çaldığı aynı <code>SW_Step*</code> varlıkları
-ve aynı olay zamanlarıyla üretildi; ancak mesafe zayflaması / panlama / reverb mikse
-uygulanmadı (saf oyun sesi kazancı 0,36). Adımların kendisi gerçek oyun fiziğiyle atıldı;
-mix mikrofon kaydı değildir.</p>
-</div></body></html>
+<ol>
+<li><b>0-14 sn KURU TOPRAK</b> — yeni örnek: kuru orman tabanı hışırtısı.</li>
+<li><b>14-27 sn AHŞAP KÖPRÜ</b> — değişmeyen, beğendiğiniz ses.</li>
+<li><b>27-40 sn SIĞ SU</b> — yeni örnek: ıslak sıçrama gövdesi.</li>
+</ol>
+<div class="note">
+<b>Dürüst not:</b> Video ve MP3, oyunun 22.12'de <i>gerçekten kaydettiği</i> 87 adım olayının
+zaman damgalarına, oyunun kendi kazanç (0,48) ve perde (0,96/1,04) değerleriyle bugünün ses
+varlıkları yerleştirilerek üretildi — yani oyunda duyacağınız dizilimin ta kendisi. Reverb ve
+mesafe zayıflaması mikste yok. Kaynak/lisans kaydı: Reports/Migration/Audio-real-steps-1222.md
+</div>
+</div></body>
+</html>
