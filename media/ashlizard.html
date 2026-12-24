@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Royale - Kul Kertenkelesi Demosu (24.12.2026)</title>
+<style>
+ body{background:#111418;color:#e8eaed;font-family:system-ui,Arial,sans-serif;margin:0;padding:18px}
+ .wrap{max-width:840px;margin:0 auto}
+ h1{font-size:21px} h2{font-size:16px;margin-top:26px}
+ audio{width:100%;margin-top:10px}
+ p,li{font-size:14px;line-height:1.55;color:#c8ccd2}
+ .tag{display:inline-block;background:#2b3945;border-radius:6px;padding:2px 9px;margin-right:6px;font-size:12px}
+ .ok{background:#1e3a2b;border-left:3px solid #4caf7d;padding:10px 12px;border-radius:6px}
+ .note{background:#1b222a;border-left:3px solid #4a90d9;padding:10px 12px;border-radius:6px}
+</style>
+</head><body><div class="wrap">
+<h1>Arena Royale - Kul Kertenkelesi: Durursan Kaya, Hareket Edersen Av (24.12.2026)</h1>
+<div class="ok">Mob kadrosu C-5: volkan kraterinin yanan eteginde bekleyen <b>kamufle yaratii</b>.
+Durgunken arazinin kendi kül rengini (M_ArenaAsh) giyer ve yayvanlasir - kadrajda gerçek kayalardan
+ayirt edilemez. Seni goren tek sey <b>hareket</b>: halkaya bir adim atildiginda kül hosurdamaya
+baslar, koyu renkli govdesi bacaklari üzerinde yükselir ve kovalamaya gecar. Temas tam
+<b>4 hasar</b>, her 1,2 saniyede bir. 9,5 m disari kacarsan kovlamayi birakir, yuvasina sürünür
+ve yeniden külün altina gömülür - kanama durur.</div>
+<span class="tag">MP3 6,2 sn</span><span class="tag">sifir yeni harcama</span><span class="tag">PIE 16/16</span>
+<h2>Demo - oyun ritmiyle ayni sira</h2>
+<audio controls preload="metadata" src="ArenaAshLizard1224.mp3"></audio>
+<ol>
+<li><b>0-3,0 sn SESSIZLIK</b> - kamufle duran yaratik ses cikarmaz; hosurtu ancak hareketle baslar.</li>
+<li><b>3,0 sn KUL HOSURTUSU</b> - volkanin kendi lisansli his yatai (SW_FireHiss) külün
+hosurdamasinda yeniden kullaniliyor.</li>
+<li><b>4,0 sn KOYU GOVDE HIRLAMASI</b> - magara kertenkelesinin SW_LizardGrowl yatai perde 0,85x
+ile daha tok; govde artik koyu ve belirgin.</li>
+<li><b>4,9 ve 5,4 sn ISIRIKLAR</b> - SW_LizardHiss perde 1,1x; oyunda her isirik penceresi tam
+4 hasar birakir.</li>
+</ol>
+<div class="note">
+<b>Durust not:</b> Üc ses yatai da daha önce ithal edilmisti - bu turda hicbir yeni varlik
+indirilmedi, para odenmedi. Gorsel tarafta da yeni harcama yok: durgun ton volkan tehlikesinin
+kendi opak M_ArenaAsh'i, hareketli ton magara kertenkelesinin opak M_ScoutUnderlayer'i. Koyu tas
+denemeleri (M_DarkMetal, M_Basalt) duz prosedürel kutularda acik renkte okundu, M_ArenaEmber yakin
+kadrajda ampul gibi patladi - kadronun kanitlanmis opak tonu secildi. Test
+ArenaRoyale.Mobs.AshLizard: halka disindaki hedef 0 hasar alir; halkaya adim isirik tam 4 birakir
+(96/100); kacis sonrasi gömülür ve kanama durur - ayrinti Reports/Migration/Mob-ashlizard-1224.md.
+</div>
+<p><a href="bees.html" style="color:#7ab8e8">Kovan koruma arisi</a> ·
+<a href="mutts.html" style="color:#7ab8e8">Ates muttu</a> ·
+<a href="snakes.html" style="color:#7ab8e8">Nehir yilani</a> ·
+<a href="lizards.html" style="color:#7ab8e8">Magara kertenkelesi</a> ·
+<a href="wolves.html" style="color:#7ab8e8">Kurt surusu</a></p>
+</div></body></html>
