@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Royale - Kovan Koruma Arisi Demosu (24.12.2026)</title>
+<style>
+ body{background:#111418;color:#e8eaed;font-family:system-ui,Arial,sans-serif;margin:0;padding:18px}
+ .wrap{max-width:840px;margin:0 auto}
+ h1{font-size:21px} h2{font-size:16px;margin-top:26px}
+ audio{width:100%;margin-top:10px}
+ p,li{font-size:14px;line-height:1.55;color:#c8ccd2}
+ .tag{display:inline-block;background:#2b3945;border-radius:6px;padding:2px 9px;margin-right:6px;font-size:12px}
+ .ok{background:#1e3a2b;border-left:3px solid #4caf7d;padding:10px 12px;border-radius:6px}
+ .note{background:#1b222a;border-left:3px solid #4a90d9;padding:10px 12px;border-radius:6px}
+</style>
+</head><body><div class="wrap">
+<h1>🐝 Arena Royale - Kovan Koruma Arisi: Camur Seni Saklar, Vizihti Ayrilir (24.12.2026)</h1>
+<div class="ok">Mob kadrosu C-4: kayin ormanindaki kovan tehlikesinin ustunde <b>devriye gezen yaban
+arisi surusu</b>. On iki dron kovanin etrafinda halka ucar; seni goren bir sey olursa surunun
+<b>besci ayri bir koruma birimi olarak ayrilir</b> ve igne salvolasi baslatir - temasta <b>tam 3
+hasar</b>, her 1,2 saniyede bir. Iki kacinma yolu var: <b>kalin camurun icinde hareketsiz durursan
+kamufle olursun</b> (kamera seni gormez, suru ayrilmaz) ve kovanin su kuralindan tanidik <b>24 cm
+ustu suya girmek</b> kovalamayi keser; suru uc saniye boslukta bocalayip kovana doner.</div>
+<span class="tag">MP3 5,4 sn</span><span class="tag">tek lisansli kaynak, 3 perde</span><span class="tag">PIE 15/15</span>
+<h2>Demo - oyun ritmiyle ayni sira</h2>
+<audio controls preload="metadata" src="ArenaGuardBees1224.mp3"></audio>
+<ol>
+<li><b>0,2 sn DEVRIYE VISILTISI</b> - SW_WingFlap perdesi 0,90x, kisik: kovanin ustunde sakin halka.</li>
+<li><b>2,0 sn AYRILMA PATLAMASI</b> - ayni ornek 1,05x: besci dron halkadan kopar, igne sesi baslar.</li>
+<li><b>3,1 ve 4,3 sn IGNE SALVOLARI</b> - 1,15x, 1,2 saniyelik igne pencerelerinin ritmi; oyunda
+her salvo tam 3 hasar birakir.</li>
+</ol>
+<div class="note">
+<b>Durust not:</b> Mixkit katalugunda dogrudan "ari viziltisi" kaydi yoktu (tek aday 2697 "Fly wings
+movement" - SW_WingFlap olarak zaten ithal edilmisti). Yeni varlik indirilmedi, para odenmedi;
+ayni lisansli kaynak oyundaki gibi perdesiyle uc role bolundu (0,90 / 1,05 / 1,15x). Dron govdesi
+kovani kendi kor pariltisiyla ayni dilde: amber karin M_ArenaEmber, kafa M_DarkMetal. Test
+ArenaRoyale.Mobs.GuardBees: camur kamuflesi hasar almadan gecirir; acik hedefe tek salvo tam 3;
+suya kacista suru eve doner ve kanama durur - ayrinti Reports/Migration/Mob-guardbees-1224.md.
+</div>
+<p><a href="mutts.html" style="color:#7ab8e8">Ates muttu</a> ·
+<a href="snakes.html" style="color:#7ab8e8">Nehir yilani</a> ·
+<a href="lizards.html" style="color:#7ab8e8">Magara kertenkelesi</a> ·
+<a href="wolves.html" style="color:#7ab8e8">Kurt surusu</a> ·
+<a href="ambience.html" style="color:#7ab8e8">Ortam sesleri</a></p>
+</div></body></html>
