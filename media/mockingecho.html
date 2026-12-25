@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Royale - Taklitci Yanki Demosu (25.12.2026)</title>
+<style>
+ body{background:#111418;color:#e8eaed;font-family:system-ui,Arial,sans-serif;margin:0;padding:18px}
+ .wrap{max-width:840px;margin:0 auto}
+ h1{font-size:21px} h2{font-size:16px;margin-top:26px}
+ audio{width:100%;margin-top:10px}
+ p,li{font-size:14px;line-height:1.55;color:#c8ccd2}
+ .tag{display:inline-block;background:#2b3945;border-radius:6px;padding:2px 9px;margin-right:6px;font-size:12px}
+ .ok{background:#1e3a2b;border-left:3px solid #4caf7d;padding:10px 12px;border-radius:6px}
+ .note{background:#1b222a;border-left:3px solid #4a90d9;padding:10px 12px;border-radius:6px}
+</style>
+</head><body><div class="wrap">
+<h1>Arena Royale - Taklitci Yanki: Oku Iceride, Sesin Baska Yerde (25.12.2026)</h1>
+<div class="ok">Mob kadrosu C-7 - kadronun <b>son ve tek tamamen ses tabanli</b> aldatmacasi. Kovan
+meydanindaki <b>7,6 m'lik yanmis sivri kuru agacin</b> tepesinde hareketsiz duran kucuk gri kus
+hicbir sey ile tetiklenmez; kus <b>ok sesi</b>yle tetiklenir. 15-45 m duyma bandindaki her yay
+birakilisindan sonra kus, <b>gercek ses yayilma gecikmesi</b> (mesafe/343 m/sn) arti kisa bir kus
+tepkisi kadar bekler ve ayni yay kliklarini <b>gercek atistan 14-28 m otedeki rastgele bir noktadan</b>
+tekrarlar. Oyuncu silahini ateis ettigini bilir - o yuzden ucuz bir taklidi <b>kendi silahinin persinde</b>
+satar: perde 1,18x, hacim 0,55. 9 sn'de bir tekrar; <b>sifir hasar</b>, tek isi yonunuzu karistirmak.</div>
+<span class="tag">MP3 7,5 sn</span><span class="tag">sifir yeni harcama</span><span class="tag">PIE 18/18</span><span class="tag">0 hasar</span>
+<h2>Demo - oyun ritmiyle ayni sira, ayni gecikme</h2>
+<audio controls preload="metadata" src="ArenaMockingEcho1225.mp3"></audio>
+<ol>
+<li><b>0-1,5 sn SESSIZLIK</b> - kus konakta; kus kendi sesini hic kullanmaz, sessiz bekler.</li>
+<li><b>1,5 sn GERCEK ATIS</b> - yaylinin kendi SW_BowRelease sesi (hacim 0,9); en yuksek sesli silahtir.</li>
+<li><b>2,05 sn SAHTE YANKI</b> - ayni klik perde 1,18x / hacim 0,55 ile 14-28 m otedeki sahte noktadan
+patlar; gecikme = 24 m/343 m/sn yayilma + 0,48 sn kus tepkisi = 0,55 sn. Oyunda da PlaySoundAtLocation
+bu sabitlerle calar.</li>
+<li><b>4,2 sn COOLDOWN PENCERESI</b> - 9 sn dolmadan atilan ikinci atisin gercek sesi duyulur ama kus
+<b>yanit vermez</b>; hile seyreklesir ve inandinci kalir.</li>
+<li><b>6,0 / 6,55 sn</b> - cooldown biter, ucuncu atis yine yeni rastgele yondeki sahte noktadan yankilanir.</li>
+</ol>
+<div class="note">
+<b>Durust not:</b> SW_BowRelease zaten oyuncunun yayindan ithal - bu turda yeni varlik indirilmedi,
+para odenmedi; hilenin kendisi "ayni sesin baska yerden gelmesi" oldugu icin kus yeni ses <b>istemiyor</b>.
+Gorselde de yeni harcama yok: 7,6 m'lik konak sivrisi volkan tehlikesinin M_ArenaChar yanik malzemesi,
+kus govdesi kadronun opak gri M_ScoutUnderlayer'i. Uzun ders: 1,9-3 m gri konak kovanin alt bitki
+ortusunun icinde kayboldu (bes cekim turu); konak 7,6 m'ye cikarilip siyah yanik bir sivri olarak
+gokyuzune uzaninca kus nihayet siluet olarak okundu. Test ArenaRoyale.Mobs.MockingEcho: bandin disindaki
+(60 m / 5 m) atislar sessiz; 24 m'lik atis tek ve yerinden kaydirilmis (14-28 m) yanit uretir; cooldown
+ikinci yaniti yutkunur; kus hic yer degistirmez ve tum senaryoda saglik 100/100 kalir - ayrinti
+Reports/Migration/Mob-mockingecho-1225.md.
+</div>
+<p><a href="embercrow.html" style="color:#7ab8e8">Kor kargasi</a> ·
+<a href="ashlizard.html" style="color:#7ab8e8">Kul kertenkelesi</a> ·
+<a href="bees.html" style="color:#7ab8e8">Kovan koruma arisi</a> ·
+<a href="mutts.html" style="color:#7ab8e8">Ates muttu</a> ·
+<a href="snakes.html" style="color:#7ab8e8">Nehir yilani</a> ·
+<a href="lizards.html" style="color:#7ab8e8">Magara kertenkelesi</a> ·
+<a href="wolves.html" style="color:#7ab8e8">Kurt surusu</a></p>
+</div></body></html>
